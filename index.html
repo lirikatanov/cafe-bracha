@@ -15,8 +15,17 @@
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400&family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400&display=swap" rel="stylesheet">
   <style>
+    /* Ploni: place licensed web-font files in fonts/ (ploni-regular.woff2 / .woff) */
+    @font-face {
+      font-family: "Ploni";
+      src: url("fonts/ploni-regular.woff2") format("woff2"),
+           url("fonts/ploni-regular.woff") format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+
     :root {
       --brown: #51321E;
       --terracotta: #783B1E;
@@ -75,7 +84,7 @@
     }
 
     h1 {
-      font-family: "Varela Round", "Assistant", sans-serif;
+      font-family: "Ploni", "Assistant", sans-serif;
       font-weight: 400;
       font-size: clamp(44px, 11vw, 84px);
       letter-spacing: .04em;
@@ -125,7 +134,7 @@
   </header>
 
   <main>
-    <h1 id="soon" aria-label="בקרוב"></h1>
+    <h1 id="soon" aria-label="בקרוב..."></h1>
   </main>
 
   <footer>
@@ -138,7 +147,7 @@
     // Typing effect: letters appear one by one (Hebrew renders right to left)
     (function () {
       var el = document.getElementById("soon");
-      var word = "בקרוב";
+      var word = "בקרוב...";
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         el.textContent = word;
         return;
