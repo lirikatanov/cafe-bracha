@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ברכה · Café Brasserie · בקרוב</title>
+  <meta name="description" content="ברכה Café Brasserie, שדרות בן גוריון 105, גדרה. בקרוב. כשר למהדרין.">
+  <meta name="theme-color" content="#EEE8DD">
+  <meta property="og:title" content="ברכה · Café Brasserie">
+  <meta property="og:description" content="בקרוב · כשר למהדרין">
+  <meta property="og:image" content="https://cafe-bracha.co.il/logo.png">
+  <meta property="og:url" content="https://cafe-bracha.co.il/">
+  <meta property="og:locale" content="he_IL">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400&family=Varela+Round&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #51321E;
+      --terracotta: #783B1E;
+      --olive: #7F7D57;
+      --taupe: #B69E87;
+      --ivory: #EEE8DD;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      color: var(--brown);
+      font-family: "Assistant", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(36px, 7svh, 64px) 24px 0;
+    }
+
+    .logo {
+      width: min(42vw, 200px);
+      height: auto;
+      display: block;
+      opacity: 0;
+      animation: rise 1s ease-out .2s forwards;
+    }
+
+    .kosher {
+      margin-top: 14px;
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-weight: 400;
+      letter-spacing: .22em;
+      color: var(--terracotta);
+      opacity: 0;
+      animation: rise 1s ease-out .5s forwards;
+    }
+
+    main {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
+    h1 {
+      font-family: "Varela Round", "Assistant", sans-serif;
+      font-weight: 400;
+      font-size: clamp(44px, 11vw, 84px);
+      letter-spacing: .04em;
+      color: var(--brown);
+      min-height: 1.3em;
+      white-space: nowrap;
+    }
+
+    /* typing cursor */
+    h1::after {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: .9em;
+      margin-inline-start: 6px;
+      vertical-align: -0.1em;
+      background: var(--terracotta);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    footer {
+      flex: 0 0 auto;
+      padding: 0 24px 28px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.8;
+      letter-spacing: .06em;
+      color: var(--olive);
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo, .kosher { animation: none; opacity: 1; }
+      h1::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="logo.png" width="1190" height="307" alt="ברכה Café Brasserie">
+    <p class="kosher">כשר למהדרין</p>
+  </header>
+
+  <main>
+    <h1 id="soon" aria-label="בקרוב"></h1>
+  </main>
+
+  <footer>
+    <address style="font-style: normal;">שדרות בן גוריון 105, גדרה</address>
+    <p>&copy; <span id="y">2026</span> ברכה Café Brasserie · כל הזכויות שמורות</p>
+  </footer>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Typing effect: letters appear one by one (Hebrew renders right to left)
+    (function () {
+      var el = document.getElementById("soon");
+      var word = "בקרוב";
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.textContent = word;
+        return;
+      }
+      var i = 0;
+      setTimeout(function type() {
+        el.textContent = word.slice(0, ++i);
+        if (i < word.length) setTimeout(type, 220);
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
